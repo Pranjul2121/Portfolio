@@ -3,22 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Terminal, Menu, X, Mail, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { PROFILE_DATA } from '../data/profileData';
-import { ThemeSwitcher } from './ThemeSwitcher';
-import type { ThemeAccent } from './ThemeSwitcher';
-import { soundFX } from '../utils/audioSynth';
 
 interface NavbarProps {
   onOpenTerminal: () => void;
   onOpenResume: () => void;
-  currentTheme: ThemeAccent;
-  onThemeChange: (theme: ThemeAccent) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenTerminal,
-  onOpenResume,
-  currentTheme,
-  onThemeChange
+  onOpenResume
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -67,8 +60,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Logo / Name */}
           <a
             href="#hero"
-            onMouseEnter={() => soundFX.playHover()}
-            onClick={() => soundFX.playClick()}
             className="flex items-center gap-2 group"
             data-cursor-text="HOME"
           >
@@ -95,8 +86,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   key={item.label}
                   href={item.href}
-                  onMouseEnter={() => soundFX.playHover()}
-                  onClick={() => soundFX.playClick()}
                   data-cursor-text="GOTO"
                   className={`relative px-3 py-1.5 text-xs font-medium tracking-wide transition-colors rounded-full ${
                     isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
@@ -117,13 +106,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right Action Controls */}
           <div className="hidden lg:flex items-center gap-3">
-            {/* Theme & Audio Switcher */}
-            <ThemeSwitcher currentTheme={currentTheme} onThemeChange={onThemeChange} />
-
             {/* Resume Trigger */}
             <button
-              onClick={() => { soundFX.playClick(); onOpenResume(); }}
-              onMouseEnter={() => soundFX.playHover()}
+              onClick={onOpenResume}
               data-cursor-text="RESUME"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-purple-500/40 text-slate-300 hover:text-white text-xs font-mono transition-all shadow-sm"
               title="View Official Resume"
@@ -134,8 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Terminal Launcher Trigger */}
             <button
-              onClick={() => { soundFX.playTerminal(); onOpenTerminal(); }}
-              onMouseEnter={() => soundFX.playHover()}
+              onClick={onOpenTerminal}
               data-cursor-text="CLI"
               className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-purple-500/50 text-slate-300 hover:text-white text-xs font-mono transition-all shadow-sm"
               title="Open CLI Terminal (Ctrl+K)"
@@ -152,8 +136,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={PROFILE_DATA.github}
               target="_blank"
               rel="noreferrer"
-              onMouseEnter={() => soundFX.playHover()}
-              onClick={() => soundFX.playClick()}
               className="p-2 text-slate-400 hover:text-white hover:bg-slate-800/60 rounded-lg transition-colors"
               title="GitHub Profile"
             >
@@ -164,8 +146,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={PROFILE_DATA.linkedin}
               target="_blank"
               rel="noreferrer"
-              onMouseEnter={() => soundFX.playHover()}
-              onClick={() => soundFX.playClick()}
               className="p-2 text-slate-400 hover:text-white hover:bg-slate-800/60 rounded-lg transition-colors"
               title="LinkedIn Profile"
             >
@@ -175,15 +155,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Mobile Controls */}
           <div className="flex lg:hidden items-center gap-2">
-            <ThemeSwitcher currentTheme={currentTheme} onThemeChange={onThemeChange} />
             <button
-              onClick={() => { soundFX.playTerminal(); onOpenTerminal(); }}
+              onClick={onOpenTerminal}
               className="p-2 text-purple-400 bg-slate-900 border border-slate-800 rounded-lg"
             >
               <Terminal className="w-4 h-4" />
             </button>
             <button
-              onClick={() => { soundFX.playClick(); setMobileMenuOpen(!mobileMenuOpen); }}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-slate-300 hover:text-white bg-slate-900 border border-slate-800 rounded-lg"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -207,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={() => { soundFX.playClick(); setMobileMenuOpen(false); }}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
                 >
                   {item.label}
@@ -215,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               ))}
 
               <button
-                onClick={() => { soundFX.playClick(); setMobileMenuOpen(false); onOpenResume(); }}
+                onClick={() => { setMobileMenuOpen(false); onOpenResume(); }}
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20"
               >
                 <FileText className="w-4 h-4" /> View Resume PDF

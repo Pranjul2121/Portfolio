@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { PROFILE_DATA } from '../data/profileData';
-import { soundFX } from '../utils/audioSynth';
 
 interface HeroProps {
   onOpenResume?: () => void;
@@ -70,7 +69,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </h1>
 
             <p className="text-slate-300 text-sm sm:text-base font-normal leading-relaxed mb-6 max-w-md mx-auto lg:mx-0">
-              Computer Science undergraduate constructing robust backend microservices, intelligent AI/ML models, and production Android apps.
+              Building scalable backend microservices, intelligent AI models, and Android software.
             </p>
 
             <div className="flex flex-wrap gap-2 justify-center lg:justify-start mb-8">
@@ -87,8 +86,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a
                 href="#projects"
-                onMouseEnter={() => soundFX.playHover()}
-                onClick={() => soundFX.playClick()}
                 data-cursor-text="EXPLORE"
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white font-medium text-sm flex items-center gap-2 shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-105 transition-all"
               >
@@ -98,8 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
               {onOpenResume && (
                 <button
-                  onClick={() => { soundFX.playClick(); onOpenResume(); }}
-                  onMouseEnter={() => soundFX.playHover()}
+                  onClick={onOpenResume}
                   data-cursor-text="RESUME"
                   className="px-5 py-3 rounded-xl glass-panel text-cyan-300 hover:text-white font-medium text-sm flex items-center gap-2 hover:bg-white/10 transition-all border border-cyan-500/30"
                 >
@@ -141,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                     </div>
                     <div>
                       <p className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Sub-200ms</p>
-                      <p className="text-xs font-bold text-white">API Response Latency</p>
+                      <p className="text-xs font-bold text-white">API Latency</p>
                     </div>
                   </div>
 
@@ -172,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </h2>
 
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
-              Empowered by <strong className="text-white">Java, Python, C#, ASP.NET Core & TensorFlow</strong>. Experienced across 4 internships building 15+ production REST APIs, AI career engines, and native mobile apps.
+              Core stack: <strong className="text-white">Java, Python, C#, ASP.NET Core & TensorFlow</strong>. 4 internships delivering REST APIs, AI engines, and mobile apps.
             </p>
 
             <div className="grid grid-cols-2 gap-3 mb-6">
@@ -180,14 +176,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <div className="flex items-center gap-1.5 text-purple-400 text-xs font-mono mb-1">
                   <Layers className="w-3.5 h-3.5" /> Full Stack Mobile
                 </div>
-                <p className="text-xs text-slate-300">10+ Android XML screens with ASP.NET Core APIs</p>
+                <p className="text-xs text-slate-300">10+ Android screens & REST APIs</p>
               </div>
 
               <div className="glass-panel p-3 rounded-xl border border-white/10">
                 <div className="flex items-center gap-1.5 text-cyan-400 text-xs font-mono mb-1">
                   <Cpu className="w-3.5 h-3.5" /> Google AI-ML Track
                 </div>
-                <p className="text-xs text-slate-300">AICTE Grade 'O' Outstanding TensorFlow models</p>
+                <p className="text-xs text-slate-300">AICTE Grade 'O' TensorFlow models</p>
               </div>
             </div>
 
@@ -197,8 +193,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href={PROFILE_DATA.github}
                 target="_blank"
                 rel="noreferrer"
-                onMouseEnter={() => soundFX.playHover()}
-                onClick={() => soundFX.playClick()}
                 data-cursor-text="GITHUB"
                 className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-purple-500/50 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm"
                 title="GitHub Profile"
@@ -210,8 +204,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href={PROFILE_DATA.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                onMouseEnter={() => soundFX.playHover()}
-                onClick={() => soundFX.playClick()}
                 data-cursor-text="LINKEDIN"
                 className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-purple-500/50 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm"
                 title="LinkedIn Profile"
@@ -223,8 +215,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href={PROFILE_DATA.leetcode}
                 target="_blank"
                 rel="noreferrer"
-                onMouseEnter={() => soundFX.playHover()}
-                onClick={() => soundFX.playClick()}
                 data-cursor-text="LEETCODE"
                 className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-purple-500/50 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm font-mono text-xs font-bold"
                 title="LeetCode Profile"
@@ -236,8 +226,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href={PROFILE_DATA.hackerrank}
                 target="_blank"
                 rel="noreferrer"
-                onMouseEnter={() => soundFX.playHover()}
-                onClick={() => soundFX.playClick()}
                 data-cursor-text="HACKERRANK"
                 className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:border-purple-500/50 flex items-center justify-center text-slate-300 hover:text-white transition-all shadow-sm font-mono text-xs font-bold"
                 title="HackerRank Profile"

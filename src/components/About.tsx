@@ -8,26 +8,26 @@ export const About: React.FC = () => {
     {
       icon: Server,
       title: "Backend & Systems",
-      desc: "Architecting ASP.NET Core & FastAPI REST services delivering sub-200ms API response latency and database operations.",
-      tech: "ASP.NET Core • REST APIs • C# • SQL Server • PostgreSQL"
+      desc: "Architecting ASP.NET Core & FastAPI REST services with sub-200ms latency.",
+      tech: "ASP.NET Core • REST APIs • C# • SQL Server"
     },
     {
       icon: Cpu,
       title: "AI / ML & Vision",
-      desc: "Training TensorFlow models for NLP resume parsing & bug prediction, plus TensorFlow Lite object detection on Android.",
-      tech: "TensorFlow • TensorFlow Lite • Keras • OpenCV • NLP"
+      desc: "Training TensorFlow models for NLP parsing, bug prediction, and TF-Lite computer vision.",
+      tech: "TensorFlow • Keras • OpenCV • TensorFlow Lite"
     },
     {
       icon: Code2,
       title: "Full Stack Android",
-      desc: "Engineering production-grade Android Studio apps (Java/XML) with 10+ responsive screens & 8+ backend API integrations.",
-      tech: "Android (Java/XML) • CRUD • Authentication • Postman"
+      desc: "Building native Java/XML mobile applications connected to backend REST APIs.",
+      tech: "Android Studio • Java • REST APIs • Postman"
     },
     {
       icon: Database,
       title: "Databases & DSA",
-      desc: "Designing normalized SQL relational schemas and applying rigorous Data Structures & Algorithms to solve practical problems.",
-      tech: "SQL Server • MySQL • MongoDB • LeetCode / HackerRank"
+      desc: "Designing normalized SQL database schemas and applying efficient algorithms.",
+      tech: "SQL Server • MySQL • PostgreSQL • DSA"
     }
   ];
 
@@ -41,7 +41,7 @@ export const About: React.FC = () => {
             <Terminal className="w-3.5 h-3.5" /> 01 // ABOUT ME
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            Engineering <span className="text-gradient-purple">Scalable Systems</span> & Intelligent Tech
+            Engineering <span className="text-gradient-purple">Scalable Systems</span> & AI
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full mt-4" />
         </div>
@@ -61,26 +61,22 @@ export const About: React.FC = () => {
 
               <h3 className="text-xl font-display font-bold text-white mb-4 flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-purple-400" />
-                Who I Am & What I Do
+                Overview
               </h3>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-                {PROFILE_DATA.about.summary}
-              </p>
-
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-                I enjoy working across the complete software development lifecycle — from understanding user requirements and designing solutions to development, API integration, testing, debugging, and deployment support.
+                {PROFILE_DATA.about.summary}
               </p>
 
               {/* Core Strengths Checklist */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-white/10">
                 {[
                   '15+ Production REST APIs Implemented',
-                  '10+ Android Native Screens Engineered',
+                  '10+ Android Native Screens Built',
                   'AICTE Google AI-ML Grade O Awardee',
-                  'Sub-200ms Backend Latency Standards',
-                  '5+ Tech Events Led as GDG Core Member',
-                  'Active Practice in DSA & Systems Design'
+                  'Sub-200ms Backend Latency Standard',
+                  'GDG Core Team Leadership',
+                  'Active DSA & Competitive Coding'
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-2 text-xs font-medium text-slate-200">
                     <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -94,7 +90,7 @@ export const About: React.FC = () => {
             <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10">
               <h3 className="text-lg font-display font-bold text-white mb-4 flex items-center gap-2">
                 <GraduationCap className="w-5 h-5 text-cyan-400" />
-                Academic Background
+                Education
               </h3>
 
               <div className="space-y-4">

@@ -43,7 +43,7 @@ export const PROFILE_DATA = {
   subHeadline: "Computer Science & Engineering Student @ SRM IST | Building scalable backend infrastructure, intelligent AI applications, and enterprise Android & Web software.",
   location: "Ghaziabad, Uttar Pradesh, India",
   email: "pranjult21@gmail.com",
-  phone: "+91 94119 28414", // or address from PDF: Aligarh, UP
+  phone: "+91 94119 28414",
   address: "324 Vaishno Kalyan Home Swaran Jayanti Nagar, Ramghat Road, Aligarh",
   github: "https://github.com/Pranjul2121",
   linkedin: "https://www.linkedin.com/in/pranjult",
@@ -59,7 +59,7 @@ export const PROFILE_DATA = {
   ],
 
   about: {
-    summary: `I'm a Computer Science & Engineering student at SRM Institute of Science and Technology, focused on building scalable software, intelligent applications, and practical solutions to real-world problems. My experience spans full-stack development, backend engineering, Android development, REST APIs, databases, and AI/ML. Across my internships, I've developed production-grade Android applications with 10+ responsive screens, integrated 8+ ASP.NET Core REST APIs with SQL Server, and implemented 15+ REST APIs for full-stack applications with authentication, validation, and CRUD workflows.`,
+    summary: `Computer Science & Engineering student at SRM Institute of Science and Technology, focused on building scalable software, intelligent applications, and practical solutions to real-world problems. My experience spans full-stack development, backend engineering, Android development, REST APIs, databases, and AI/ML. Across my internships, I've developed production-grade Android applications with 10+ responsive screens, integrated 8+ ASP.NET Core REST APIs with SQL Server, and implemented 15+ REST APIs for full-stack applications with authentication, validation, and CRUD workflows.`,
     education: [
       {
         institution: "SRM Institute of Science and Technology (SRMIST)",
@@ -69,7 +69,7 @@ export const PROFILE_DATA = {
       },
       {
         institution: "St. Fidelis Sr. Sec. School",
-        degree: "Intermediate, Science",
+        degree: "Intermediate, Science Stream",
         period: "June 2012 - June 2024",
         status: "Completed"
       }
@@ -284,3 +284,4 @@ export const PROFILE_DATA = {
     }
   ] as Certification[]
 };
+

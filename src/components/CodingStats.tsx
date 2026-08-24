@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Code2, Award, Terminal, ExternalLink, CheckCircle, Flame, ShieldCheck } from 'lucide-react';
 import { PROFILE_DATA } from '../data/profileData';
-import { soundFX } from '../utils/audioSynth';
 
 export const CodingStats: React.FC = () => {
   const dsaTopics = [
@@ -56,8 +55,6 @@ export const CodingStats: React.FC = () => {
                   href={PROFILE_DATA.leetcode}
                   target="_blank"
                   rel="noreferrer"
-                  onMouseEnter={() => soundFX.playHover()}
-                  onClick={() => soundFX.playClick()}
                   className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -102,8 +99,6 @@ export const CodingStats: React.FC = () => {
                   href={PROFILE_DATA.hackerrank}
                   target="_blank"
                   rel="noreferrer"
-                  onMouseEnter={() => soundFX.playHover()}
-                  onClick={() => soundFX.playClick()}
                   className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />

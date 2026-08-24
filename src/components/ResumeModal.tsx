@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Printer, Copy, Check, GraduationCap, Briefcase, Terminal } from 'lucide-react';
 import { PROFILE_DATA } from '../data/profileData';
-import { soundFX } from '../utils/audioSynth';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -13,12 +12,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   const [copied, setCopied] = useState(false);
 
   const handlePrint = () => {
-    soundFX.playClick();
     window.print();
   };
 
   const handleCopyText = () => {
-    soundFX.playSuccess();
     const text = `
 PRANJUL TIWARI
 ${PROFILE_DATA.headline}
@@ -79,7 +76,7 @@ ${PROFILE_DATA.about.education.map(e => `${e.degree} - ${e.institution} (${e.per
               </button>
 
               <button
-                onClick={() => { soundFX.playClick(); onClose(); }}
+                onClick={onClose}
                 className="p-1.5 rounded-lg bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
               >
                 <X className="w-5 h-5" />
@@ -89,7 +86,7 @@ ${PROFILE_DATA.about.education.map(e => `${e.degree} - ${e.institution} (${e.per
 
           {/* Printable Resume Content Container */}
           <div className="space-y-6 text-slate-200 font-sans">
-            
+
             {/* Title Banner */}
             <div className="p-6 rounded-2xl bg-gradient-to-r from-purple-900/30 to-indigo-900/30 border border-purple-500/20">
               <h1 className="font-display text-3xl font-extrabold text-white mb-1">{PROFILE_DATA.name}</h1>
@@ -162,7 +159,7 @@ ${PROFILE_DATA.about.education.map(e => `${e.degree} - ${e.institution} (${e.per
 
           <div className="mt-8 pt-4 border-t border-white/10 flex justify-end">
             <button
-              onClick={() => { soundFX.playClick(); onClose(); }}
+              onClick={onClose}
               className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-800"
             >
               Close Resume Modal

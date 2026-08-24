@@ -15,12 +15,10 @@ import { GithubActivity } from './components/GithubActivity';
 import { Contact } from './components/Contact';
 import { TerminalModal } from './components/TerminalModal';
 import { ResumeModal } from './components/ResumeModal';
-import type { ThemeAccent } from './components/ThemeSwitcher';
 
 export function App() {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [theme, setTheme] = useState<ThemeAccent>('violet');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -34,14 +32,12 @@ export function App() {
   }, []);
 
   return (
-    <div className={`relative min-h-screen bg-[#060709] text-slate-100 selection:bg-purple-600 selection:text-white font-sans overflow-x-hidden theme-${theme}`}>
+    <div className="relative min-h-screen bg-[#060709] text-slate-100 selection:bg-purple-600 selection:text-white font-sans overflow-x-hidden theme-violet">
       <BackgroundCanvas />
       <CustomCursor />
       <Navbar
         onOpenTerminal={() => setTerminalOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
-        currentTheme={theme}
-        onThemeChange={(newTheme) => setTheme(newTheme)}
       />
 
       <main className="relative z-10">

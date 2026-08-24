@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Eye, Network, Brain, Activity, CheckCircle, Play, RefreshCw } from 'lucide-react';
-import { soundFX } from '../utils/audioSynth';
 
 export const AiMlLab: React.FC = () => {
   const [activeModule, setActiveModule] = useState(0);
@@ -13,13 +12,13 @@ export const AiMlLab: React.FC = () => {
     {
       title: "Computer Vision & Image Recognition",
       icon: Eye,
-      tag: "OpenCV • TensorFlow • Image Classification",
-      description: "Building neural image recognition pipelines for Android & desktop. Completed specialized AI Image Recognition projects and Google AI-ML track.",
+      tag: "OpenCV • TensorFlow • Classification",
+      description: "Neural image recognition pipelines for Android & desktop featuring TensorFlow Lite and OpenCV.",
       capabilities: [
-        "TensorFlow Lite Android On-Device Model Deployment",
-        "OpenCV Real-Time Video & Image Pre-processing",
-        "Custom Object Detection & Neural Feature Extraction",
-        "Grade 'O' (Outstanding) Google AI-ML Virtual Internship"
+        "TensorFlow Lite Android On-Device Deployment",
+        "OpenCV Real-Time Video Pre-processing",
+        "Custom Object Detection & Feature Extraction",
+        "Google AI-ML Track Grade 'O' Award"
       ],
       codeSnippet: `import tensorflow as tf
 from PIL import Image
@@ -34,15 +33,15 @@ interpreter.set_tensor(input_details[0]['index'], processed_img)
 interpreter.invoke()`
     },
     {
-      title: "Natural Language Processing & Career AI",
+      title: "NLP & Career AI Engine",
       icon: Brain,
-      tag: "NLP • Resume Parsing • Semantic Matching",
-      description: "Engineered AI Career Intelligence Engine extracting developer candidate profiles with 85% accuracy and 30% higher job match relevance.",
+      tag: "NLP • Resume Parsing • Vector Search",
+      description: "Career Intelligence Engine extracting candidate profiles with 85% accuracy and boosting match relevance.",
       capabilities: [
-        "Structured Resume Data Extraction (85% Accuracy)",
-        "TF-IDF & Vector Similarity Job Matching Algorithm",
-        "NLP Entity Extraction for Technical Skill Graphs",
-        "Sub-250ms High-Throughput Inference Service"
+        "Structured Resume Extraction (85% Accuracy)",
+        "TF-IDF & Vector Similarity Matching",
+        "NLP Entity Extraction for Skill Graphs",
+        "Sub-250ms High-Throughput Inference"
       ],
       codeSnippet: `# Career AI Semantic Matcher
 def compute_match_relevance(resume_vector, job_vector):
@@ -52,15 +51,15 @@ def compute_match_relevance(resume_vector, job_vector):
     return float(similarity * 100)`
     },
     {
-      title: "Intelligent Bug Prediction Engine",
+      title: "Intelligent Bug Prediction",
       icon: Network,
-      tag: "50K+ GitHub Repos • Deep Learning • Code Review",
-      description: "Trained deep neural networks across 50,000+ GitHub repositories to predict software bugs and automate static code reviews with 82% accuracy.",
+      tag: "50K+ Repos • Deep Learning",
+      description: "Neural network trained on 50,000+ GitHub repositories to predict software defects with 82% accuracy.",
       capabilities: [
-        "Trained on 50,000+ Open-Source GitHub Repositories",
-        "82% Prediction Accuracy for Pre-merge Bug Detection",
-        "60% Reduction in Manual Code Review Labor Effort",
-        "AST Parsing & Syntax Tree Feature Engineering"
+        "Trained on 50,000+ Open-Source Repositories",
+        "82% Prediction Accuracy for Pre-merge Bugs",
+        "60% Reduction in Manual Code Review Labor",
+        "AST Parsing & Syntax Tree Feature Extraction"
       ],
       codeSnippet: `# Deep Learning Bug Risk Assessor
 model = tf.keras.Sequential([
@@ -73,7 +72,6 @@ model = tf.keras.Sequential([
   ];
 
   const handleRunSimulation = () => {
-    soundFX.playClick();
     setSimulating(true);
     setSimProgress(0);
     setSimOutput([
@@ -95,7 +93,6 @@ model = tf.keras.Sequential([
       } else if (step >= 100) {
         clearInterval(interval);
         setSimulating(false);
-        soundFX.playSuccess();
         setSimOutput(prev => [
           ...prev,
           `[SUCCESS] Inference completed in 184ms. Accuracy: 85.4% | Status: OPTIMAL`
@@ -134,11 +131,9 @@ model = tf.keras.Sequential([
                 <button
                   key={mod.title}
                   onClick={() => {
-                    soundFX.playClick();
                     setActiveModule(idx);
                     setSimOutput([]);
                   }}
-                  onMouseEnter={() => soundFX.playHover()}
                   data-cursor-text="MODULE"
                   className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 group ${
                     isSelected
