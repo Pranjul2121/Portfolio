@@ -1,4 +1,4 @@
-# Deploy : https://pranjul2121.github.io/Portfolio/
+Deploy : https://pranjul2121.github.io/Portfolio/
 
 # React + TypeScript + Vite
 
