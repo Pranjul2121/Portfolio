@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { PROFILE_DATA } from '../data/profileData';
+import profilePortrait from '../assets/profile-portrait.png';
 
 interface HeroProps {
   onOpenResume?: () => void;
@@ -125,7 +126,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-tr from-purple-600 to-indigo-500 rounded-full blur-[60px] opacity-70 group-hover:scale-110 transition-transform duration-500" />
 
                 <img
-                  src="/profile-portrait.png"
+                  src={profilePortrait}
                   alt="Pranjul Tiwari"
                   className="relative z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                 />
